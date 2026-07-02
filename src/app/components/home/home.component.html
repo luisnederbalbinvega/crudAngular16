@@ -1,0 +1,102 @@
+
+<div class="container mt-5">
+
+    <div class="row">
+      
+      <!-- Tabla de usuarios -->
+      <div class="col-md-7">
+        <div class="card shadow">
+          <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Lista de Usuarios</h4>
+          </div>
+  
+          <div class="card-body">
+            <table class="table table-striped table-hover table-bordered align-middle">
+              <thead class="table-dark">
+                <tr>
+                  <th>Nombre</th>
+                  <th>Correo</th>
+                  <th class="text-center">Acciones</th>
+                </tr>
+              </thead>
+  
+              <tbody>
+                <tr *ngFor="let usuario of usuarios">
+                  <td>{{ usuario.nombre }}</td>
+                  <td>{{ usuario.correo }}</td>
+                  <td class="text-center">
+                    <button
+                      class="btn btn-warning btn-sm me-2"
+                      (click)="editar(usuario)">
+                      ✏️ Editar
+                    </button>
+  
+                    <button
+                      class="btn btn-danger btn-sm"
+                      (click)="eliminar(usuario.id)">
+                      🗑 Eliminar
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+  
+      <!-- Formulario -->
+      <div class="col-md-5">
+        <div class="card shadow">
+          <div class="card-header bg-success text-white">
+            <h4 class="mb-0">{{ modoEdicion ? ' Editar Usuario' : ' Añadir Usuario' }}</h4>
+          </div>
+  
+          <div class="card-body">
+  
+            <form [formGroup]="formulario" (ngSubmit)="guardar()">
+  
+              <div class="mb-3">
+                <label class="form-label">ID</label>
+                <input
+                  type="number"
+                  class="form-control"
+                  formControlName="id"
+                  readonly>
+              </div>
+  
+              <div class="mb-3">
+                <label class="form-label">Nombre</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="nombre"
+                  placeholder="Ingrese el nombre">
+              </div>
+  
+              <div class="mb-3">
+                <label class="form-label">Correo</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  formControlName="correo"
+                  placeholder="Ingrese el correo">
+              </div>
+  
+              <div class="d-grid">
+                
+                <button type="submit" class="btn btn-success" >
+                    {{ modoEdicion ? '✏️ Actualizar' : '💾 Guardar' }}
+                </button>
+              </div>
+  
+            </form>
+  
+          </div>
+        </div>
+      </div>
+  
+    </div>
+  
+  </div>
+
+  
